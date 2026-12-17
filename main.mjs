@@ -1,3 +1,4 @@
+// Perata JSON bersarang jadi CSV kolom bertitik; sengaja ramping biar start dinginnya ringan.
 let readFileSync, openSync, writeSync, readdirSync;
 if (process.getBuiltinModule) {
   process.getBuiltinModule('node:v8').setFlagsFromString('--no-opt --max-semi-space-size=128');
@@ -84,6 +85,7 @@ const sorted = colNames.slice().sort();
 const perm = new Array(ncols);
 for (let i = 0; i < ncols; i++) perm[colByName[sorted[i]]] = i;
 
+// Dari sini urutan kolom final dipakai untuk menulis baris; isi selnya sudah siap pakai.
 const fd = openSync(outPath, 'w');
 let buf = sorted.map(quote).join(',') + '\n';
 const avgCells = rows.length ? cells.length / 2 / rows.length : 0;
